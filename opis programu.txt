@@ -1,0 +1,11 @@
+Aplikacja RagAgent dzieli plik kod Pythona na chunki (fragmenty kodu) według całych klasy, funkcji, metod klas, kodu luźnego, stałe, zmienne oraz inne elementów osobno. Dzieje się to za pomocą biblioteki ast, która tworzy drzewo ast – graf z siecią wzajemnych powiązań w kodzie. Proces odbywa się szczegółowo przy użyciu  meta danych z embeddings (all-MiniLM-L6-v2): source, type, name, line_start, line_end. 
+
+Obecny kod najlepiej działa w kodzie o architekturze monolitu – najprostszym do utworzenia, bez potrzeby tworzenia dodatkowych zależności w postaci importów. Kod taki jednak utrudnia – znacznie zwiększa koszty pracy nad nim za pomocą AI – a manualnie jest jeszcze trudniejszy do obsługi. Stąd mój pomysł na aplikację – koszty względem zwykłego agenta mogą być niższe wielokrotnie. Przy większej ilości pracy można uzyskać także obsługę aplikacji wielomodułowych, czy opartych na mikroserwisach. 
+
+Po zindeksowaniu kodu możemy przystąpić do edycji kodu. Samo wyszukiwanie jest hybrydowe. Podzielone na 4 warstwy : 
+1)	Dzieląc pytanie na tokeny i wyszukując dokładnych nazw w kodzie za pomocą:  re.findall
+2)	na bazie podobieństw leksykalnych(nie znaczeniowych) w kodzie do zapytania 
+3)	z grafu zależności AST (powiązania całej sieci – wywołania – kto kogo wywołuje, importy,definicje)
+4)	analiza pierwszych 300 znaków fragmentów przez Claude
+
+Po wyszukaniu kodu i zaktualizowaniu go do naszych celów dostajemy propozycje kodu. Jeśli zaakceptujemy zmiany przyciskiem „Zapisz” następuje wymiana kodu na podstawie wcześniejszych meta danych line_start, line_end. Dzięki temu systemowi tylko relewantne funkcje ulegają podmianie i na samych inputach oszczędzamy potężne ilości tokenów. 

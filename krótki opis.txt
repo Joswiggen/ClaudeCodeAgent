@@ -1,0 +1,1 @@
+CodeAgent — asystent AI do analizy i edycji dużych baz kodu (Python). Implementuje wielowarstwowy RAG (ChromaDB + HuggingFace embeddings) z hybrydowym wyszukiwaniem semantyczno-keywordowym, grafem zależności AST/NetworkX oraz inkrementalną(nowopowstałą) aktualizacją indeksu. Interfejs Streamlit.

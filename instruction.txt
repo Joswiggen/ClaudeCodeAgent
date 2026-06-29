@@ -1,0 +1,5 @@
+Download.
+In the terminal: streamlit run app.py
+Enter your CLAUDE_API_KEY="sk-ant...
+Enter the project folder.
+Select the edit code tab and run.

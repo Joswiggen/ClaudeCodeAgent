@@ -1,0 +1,12 @@
+The RagAgent application divides a Python code file into chunks (code fragments) based on entire classes, functions, class methods, loose code, constants, variables, and other elements individually. This is accomplished using the ast library, which creates an ast tree—a graph with a network of interconnections within the code. This process is detailed using metadata from embeddings (all-MiniLM-L6-v2): source, type, name, line_start, line_end.
+
+The current code works best in a monolithic architecture—the simplest to create, without the need for additional dependencies in the form of imports. However, such code is difficult—significantly increasing the cost of developing it with AI—and even more difficult to maintain manually. Hence my idea for the application—the costs compared to a standard agent can be significantly lower. With more work, support for multi-module or microservice-based applications can also be achieved.
+
+After indexing the code, we can begin editing the code. The search itself is hybrid. Divided into 4 layers:
+
+1) Splitting the query into tokens and searching for exact names in the code using re.findall
+2) Based on lexical (not semantic) similarities in the query code
+3) From the AST dependency graph (connections of the entire network – calls – who calls whom, imports, definitions)
+4) Analysis of the first 300 characters of the fragments by Claude
+
+After searching for the code and updating it for our purposes, we receive code suggestions. If we accept the changes with the "Save" button, the code is replaced based on the previous line_start and line_end metadata. This system ensures that only relevant functions are replaced, saving a significant amount of tokens on the inputs themselves.
